@@ -69,3 +69,14 @@ usermod -aG sudo ubuntu
 logout 
 - log in to ubuntu. 
 
+----------------------------------
+
+sudo cp /etc/apt/sources.list.d/ubuntu.sources /etc/apt/sources.list.d/ubuntu.sources.bak
+sudo sed -i 's|http://archive.ubuntu.com/ubuntu|mirror://mirrors.ubuntu.com/mirrors.txt|g' /etc/apt/sources.list.d/ubuntu.sources
+
+sudo nano /etc/apt/sources.list.d/ubuntu.sources
+
+change mirror to.. 
+
+https://mirror.kakao.com/ubuntu
+
