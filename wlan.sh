@@ -54,3 +54,11 @@ nano /etc/systemd/logind.conf
 # HandleLidSwitchDocked=ignore
 
 systemctl restart systemd-logind
+
+-------------------------
+
+adduser ubuntu        
+usermod -aG sudo ubuntu
+logout 
+- log in to ubuntu. 
+
