@@ -46,3 +46,11 @@ dhcp-option=option:dns-server,8.8.8.8,1.1.1.1
 
 
 ----------------------------------------
+
+nano /etc/systemd/logind.conf
+# [Login] 섹션 아래에 아래 항목 추가 또는 주석 해제
+# HandleLidSwitch=ignore
+# HandleLidSwitchExternalPower=ignore
+# HandleLidSwitchDocked=ignore
+
+systemctl restart systemd-logind
