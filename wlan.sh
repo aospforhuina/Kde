@@ -80,3 +80,17 @@ change mirror to..
 
 https://mirror.kakao.com/ubuntu
 
+---------
+
+tailscale 
+
+echo 'net.ipv4.ip_forward = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+echo 'net.ipv6.conf.all.forwarding = 1' | sudo tee -a /etc/sysctl.d/99-tailscale.conf
+sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
+
+
+sudo tailscale set --advertise-exit-node
+sudo tailscale up
+
+ethtool -k wlp2s0 | grep -E "rx-udp-gro-forwarding|rx-gro-list"
+ethtool -K wlp2s0 rx-udp-gro-forwarding on
