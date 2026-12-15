@@ -92,5 +92,47 @@ sudo sysctl -p /etc/sysctl.d/99-tailscale.conf
 sudo tailscale set --advertise-exit-node
 sudo tailscale up
 
+----------------------
+nginx 
+root@huina:~# cat /etc/nginx/conf.d/ubuntu.conf
+server {
+    listen 18789 ssl;
+    server_name _;
+
+    ssl_certificate /etc/pve/local/pveproxy-ssl.pem;
+    ssl_certificate_key /etc/pve/local/pveproxy-ssl.key;
+
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    location / {
+        proxy_pass http://192.168.1.189:18789;
+
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $http_host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+}
+root@huina:~#
+
+
+
+
+---------
+openclaw
+ubuntu@ubuntu:~$ openclaw config set gateway.bind lan
+openclaw config set gateway.controlUi.allowedOrigins '["https://huina.duckdns.org:18789"]'
+openclaw config set gateway.trustedProxies '["192.168.1.1"]'
+openclaw gateway restart
+
+
+
 ethtool -k wlp2s0 | grep -E "rx-udp-gro-forwarding|rx-gro-list"
 ethtool -K wlp2s0 rx-udp-gro-forwarding on
