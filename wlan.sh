@@ -45,6 +45,13 @@ dhcp-option=option:router,192.168.1.1
 dhcp-option=option:dns-server,8.8.8.8,1.1.1.1
 
 
+after applied those settings..
+
+dnsmasq --test
+systemctl enable --now dnsmasq
+systemctl status dnsmasq --no-pager
+
+
 ----------------------------------------
 
 nano /etc/systemd/logind.conf
